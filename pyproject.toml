@@ -8,14 +8,18 @@ requires = [
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "mph"
+name = "muphasa-ls"
 dynamic = ["version"]
-description = "A Multiparameter Persistent Homology Library for Python"
+description = "Sparse persistence landscapes of spatiotemporal Rips trifiltrations, built on Muphasa"
 readme = "README.md"
-requires-python = ">=3.6"
+requires-python = ">=3.8"
 license = { text = "MIT" }
 authors = [
-    { name = "Oliver Gäfvert", email = "oliver.gafvert@maths.ox.ac.uk" }
+    { name = "Oliver Gäfvert" },
+    { name = "Katherine Benjamin" },
+    { name = "Silviana Amethyst" },
+    { name = "Matías R. Bender" },
+    { name = "Michael Lesnick" },
 ]
 
 dependencies = [
@@ -30,9 +34,7 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Information Analysis",
     "Topic :: Scientific/Engineering :: Mathematics",
     "License :: OSI Approved :: MIT License",
-    "Programming Language :: Python :: 3.6",
-    "Programming Language :: Python :: 3.7",
-    "Programming Language :: Python :: 3.8"
+    "Programming Language :: Python :: 3"
 ]
 
 keywords = [
@@ -42,7 +44,6 @@ keywords = [
 
 [project.optional-dependencies]
 testing = ["pytest"]
-docs = ["sktda_docs_config"]
 
 
 # Use src-layout: look for packages under src/python
