@@ -344,10 +344,6 @@ def compute_spatiotemporal_landscapes_tree_sparse(
     return _decode_compressed_landscape(ret)
 
 
-# def compute_spatiotemporal_landscapes_naive(trajectories: np.ndarray, max_metric_value: float, hom_dim: int, landscape_dim: int):
-#     ret = computeSpatiotemporalLandscapesNaive(np.ascontiguousarray(trajectories, dtype=np.float64), max_metric_value*max_metric_value, hom_dim, landscape_dim)
-#     return ret
-
 __all__ = [
     "presentation",
     "presentation_dm",
