@@ -1,13 +1,13 @@
 # muphasa-ls
 
-muphasa-ls computes sparse persistence landscapes of spatiotemporal Rips trifiltrations, the 3-parameter persistent homology of point clouds that move over time. It accompanies the paper *Topology of spatiotemporal trajectories*.
-
-It is a fork of [Muphasa](https://github.com/olivergafvert/muphasa), by Matías R. Bender, Oliver Gäfvert and Michael Lesnick, which computes minimal presentations of multiparameter persistent homology. This fork was developed by Oliver Gäfvert, Katherine Benjamin and Silviana Amethyst. It adds:
+muphasa-ls computes sparse persistence landscapes of spatiotemporal Rips trifiltrations, the 3-parameter persistent homology of point clouds that move over time. It is a fork of [Muphasa](https://github.com/olivergafvert/muphasa), by Bender, Gäfvert and Lesnick, which computes minimal presentations of multiparameter persistent homology.  It adds:
 
 - spatiotemporal Rips trifiltrations of trajectories, and of tree- and forest-like data where points divide or appear over time;
 - fast computation and evaluation of sparse persistence landscapes from the Gröbner bases of the presentation.
 
-The code used to run the experiments in the paper is archived separately.
+### LLM declaration
+
+This repository, and the code within it, was put together with assistance from Claude Opus 4.8 and Claude Opus 5.5.
 
 ## Installation
 
@@ -54,8 +54,6 @@ For tree- or forest-like data, pass a list of position arrays, one per time step
 L = mph.compute_spatiotemporal_landscapes_tree_sparse(positions_per_t, parents_per_t,
                                                       max_metric_value=5.0, hom_dim=2)
 ```
-
-The original Muphasa interface (`mph.presentation`, `mph.presentation_dm`, `mph.presentation_FIrep`, `mph.groebner_bases`) is still available.
 
 ## Tests
 
