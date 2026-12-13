@@ -85,44 +85,6 @@ void build_VR_subcomplex(PointCloud& points, std::vector<Metric*>& metrics, std:
 
 
 
-void build_VR_subcomplex_grades(PointCloud& points, std::vector<grade_t>& point_grades, std::vector<size_t>& vertices, grade_t& prev_grade, grade_t& max_grade, std::vector<Simplex<index_t>>& low_simplices, std::vector<Simplex<index_t>>& mid_simplices, std::vector<Simplex<index_t>>& high_simplices, int hom_dim){
-    /* Helper function to recursively compute the Vietoris-Rips complex.
-
-     points {PointCloud} -- a list of points in space.
-     metrics {std::vector<Metric>} -- a list of metrics on the points that should be used to contruct the complex.
-     filters {std::vector<Filter>} -- a list of filter functions on the points that should be used to contruct the complex.
-     vertices {std::vector<size_t>} -- a list of the current vertices in the simplex being contructed.
-     prev_values {std::vector<input_t>} -- the grade of the current simplex being contructed.
-     max_metric_values {std::vector<input_t>} -- the maximum allowed distances for each metric respectively.
-     low_simplices {std::vector<Simplex>} -- all simplices of dimension hom_dim-1.
-     mid_simplices {std::vector<Simplex>} -- all simplices of dimension hom_dim.
-     high_simplices {std::vector<Simplex>} -- all simplices of dimension hom_dim+1.
-     hom_dim {int} -- the dimension of the homology to be computed.
-
-     */
-    if (vertices.size() == hom_dim) //simplex of dimension hom_dim - 1
-    {
-        low_simplices.push_back(Simplex<index_t>(vertices, prev_grade));
-    } else if (vertices.size() == hom_dim + 1) //simplex of dimension hom_dim
-    {
-        mid_simplices.push_back(Simplex<index_t>(vertices, prev_grade));
-    } else if (vertices.size() == hom_dim + 2) //simplex of dimension hom_dim + 1
-    {
-        high_simplices.push_back(Simplex<index_t>(vertices, prev_grade));
-        return;
-    }
-
-    for (size_t j = vertices.back() + 1; j < points.size(); j++) {
-        grade_t grade =  prev_grade.join(point_grades[j]);
-        bool should_add = grade.leq_poset(max_grade);
-
-        if(should_add){
-            vertices.push_back(j);
-            build_VR_subcomplex_grades(points, point_grades, vertices, grade, max_grade, low_simplices, mid_simplices, high_simplices, hom_dim);
-            vertices.pop_back();
-        }
-    }
-}
 
 
 
@@ -251,40 +213,6 @@ DistanceMatrix compute_distance_matrix(const PointCloud& point_cloud, Metric* me
 
 
 
-std::pair<Matrix, Matrix> compute_boundary_matrices_grades(PointCloud& points, std::vector<grade_t>& grades, grade_t& max_grade, int hom_dim){
-    /* Computes the two boundary matrices of the Vietoris-Rips complex needed to compute the homology of dimension 'hom_dim'.
-
-     points {std::vector<std::vector<S>>} -- a list of points in space.
-     metrics {std::vector<Metric<S>>} -- a list of metrics on the points that should be used to contruct the complex.
-     filters {std::vector<Filter<S>>} -- a list of filter functions on the points that should be used to contruct the complex.
-     max_metric_values {std::vector<S>} -- the maximum allowed distances for each metric respectively.
-     hom_dim {int} -- the dimension of the homology to be computed.
-
-     */
-    Matrix high_matrix;
-    Matrix low_matrix;
-
-    if(points.size() > 0){
-        std::vector<Simplex<index_t>> low_simplices;
-        std::vector<Simplex<index_t>> mid_simplices;
-        std::vector<Simplex<index_t>> high_simplices;
-
-        for (size_t i = 0; i < points.size(); i++) {
-            std::vector<size_t> vertices;
-            vertices.push_back(i);
-
-            grade_t grade = grades[i];
-
-            PointCloud points_bak = points;
-
-            build_VR_subcomplex_grades(points, grades, vertices, grade, max_grade, low_simplices, mid_simplices, high_simplices, hom_dim);
-        }
-        std::vector<hash_map<index_t, index_t>> grade_map = compute_grade_map<index_t>(high_simplices, mid_simplices, low_simplices).first;
-        add_boundary_columns<index_t>(high_simplices, mid_simplices, high_matrix, grade_map);
-        add_boundary_columns<index_t>(mid_simplices, low_simplices, low_matrix, grade_map);
-    }
-    return std::pair<Matrix, Matrix>(high_matrix, low_matrix);
-}
 
 
 std::pair<Matrix, Matrix> compute_boundary_matrices_dm(DistanceMatrices& distance_matrices, std::vector<input_t>& max_metric_values, std::vector<std::vector<input_t>>& filters, int hom_dim){

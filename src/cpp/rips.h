@@ -145,7 +145,6 @@ Filter* parse_filter(int filter_index);
 
 void build_VR_subcomplex(PointCloud& points, std::vector<Metric*>& metrics, std::vector<Filter*>& filters, std::vector<size_t>& vertices, std::vector<input_t>& prev_values, std::vector<input_t>& max_metric_values, std::vector<Simplex<input_t>>& low_simplices, std::vector<Simplex<input_t>>& mid_simplices, std::vector<Simplex<input_t>>& high_simplices, int hom_dim);
 
-void build_VR_subcomplex_grades(PointCloud& points, std::vector<grade_t>& point_grades, std::vector<size_t>& vertices, grade_t& prev_grade, grade_t& max_grade, std::vector<Simplex<index_t>>& low_simplices, std::vector<Simplex<index_t>>& mid_simplices, std::vector<Simplex<index_t>>& high_simplices, int hom_dim);
 
 void build_VR_subcomplex_dm(DistanceMatrices& distance_matrices, std::vector<std::vector<input_t>>& filters, std::vector<size_t>& vertices, std::vector<input_t>& prev_values, std::vector<input_t>& max_metric_values, std::vector<Simplex<input_t>>& low_simplices, std::vector<Simplex<input_t>>& mid_simplices, std::vector<Simplex<input_t>>& high_simplices, int hom_dim);
 
@@ -376,7 +375,6 @@ std::pair<Matrix, Matrix> compute_boundary_matrices(PointCloud& points, std::vec
 
 DistanceMatrix compute_distance_matrix(const PointCloud& point_cloud, Metric* metric);
 
-std::pair<Matrix, Matrix> compute_boundary_matrices_grades(PointCloud& points, std::vector<grade_t>& grades, grade_t& max_grade, int hom_dim);
 
 std::pair<Matrix, Matrix> compute_boundary_matrices_dm(DistanceMatrices& distance_matrices, std::vector<input_t>& max_metric_values, std::vector<std::vector<input_t>>& filters, int hom_dim);
 

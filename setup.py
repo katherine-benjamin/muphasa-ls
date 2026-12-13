@@ -24,10 +24,7 @@ ext_modules = [
         sources=[
             "src/python/mph/pyMPH.pyx",
             "src/cpp/main.cpp",
-            "src/cpp/grade.cpp",
             "src/cpp/rips.cpp",
-            "src/cpp/matrix.cpp",
-            "src/cpp/utils.cpp",
             "src/cpp/presentation.cpp",
             "src/cpp/groebner.cpp",
             "src/cpp/landscapes.cpp",

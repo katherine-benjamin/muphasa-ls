@@ -17,6 +17,5 @@ hash_map<size_t, size_t> compute_local_pairs(Matrix& columns, hash_map<size_t, g
 Matrix compute_global_columns(Matrix& columns, hash_map<size_t, size_t>& positive_pairs, std::set<size_t>& negative_rows);
 std::pair<Matrix, hash_map<size_t, grade_t>> compute_presentation_2p(Matrix& image_generators, Matrix& generating_set_kernel);
 
-std::pair<Matrix, hash_map<size_t, grade_t>> compute_presentation_schreyer(Matrix& image_generators, Matrix& kernel_generators, bool debug=false);
 
 #endif // MPH_PRESENTATION_INCLUDED

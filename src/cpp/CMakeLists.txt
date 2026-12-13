@@ -58,14 +58,11 @@ set(MPH_HEADERS
 set(MPH_SOURCES
 	main.cpp
 	bindings.cpp
-	grade.cpp
 	groebner.cpp
 	rips.cpp
 	landscapes.cpp
-	matrix.cpp
 	presentation.cpp
 	spatiotemporal.cpp
-	utils.cpp
 )
 
 add_executable (mph ${MPH_SOURCES})

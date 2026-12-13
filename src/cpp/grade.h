@@ -313,14 +313,10 @@ template <typename Column> std::vector<std::vector<index_t>> get_grade_base_set(
     return index_value_lists;
 }
 
-std::vector<std::vector<grade_t>> get_grade_slices(const std::vector<std::vector<index_t>>& base_set);
 
 
-void helper_grade_slice(grade_t& indices, size_t sum, size_t target_sum, size_t index, std::vector<grade_t*>& grades, std::vector<std::vector<index_t>>& base_set, size_t n_parameters);
 
-std::vector<grade_t*> get_grade_slice_rec(std::vector<std::vector<index_t>>& base_set, int val);
 
-std::vector<grade_t> get_grade_slice(const std::vector<std::vector<index_t>>& base_set, int val);
 
 
 struct GradeHasher

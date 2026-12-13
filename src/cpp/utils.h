@@ -34,10 +34,7 @@ typedef int64_t value_t;
 typedef int64_t index_t;
 typedef double_t input_t;
 
-long getMemoryUsage();
 
-void mem_usage(double& vm_usage, double& resident_set);
 
-void get_mem_usage(double& vm_usage, double& resident_set);
 
 #endif // MPH_UTILS_INCLUDED

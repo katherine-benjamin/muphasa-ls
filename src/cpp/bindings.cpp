@@ -54,19 +54,6 @@ GradedMatrix translateOutputMatrix(Matrix& matrix){
     return graded_matrix;
 }
 
-GradedMatrix compute_kernel(std::vector<std::vector<int>>& matrix, std::vector<std::vector<int>>& row_grades, std::vector<std::vector<int>>& column_grades){
-    Matrix M = translateInputMatrix(matrix, column_grades);
-    Matrix kernel;
-    if(column_grades.size()>0 && column_grades[0].size()==2){
-        kernel = computeKernel_2p(M);
-    }else{
-        std::pair<Matrix, Matrix> gbs = computeGroebnerBases_gradeopt_min(M);
-        kernel = gbs.first;
-    }
-    GradedMatrix Ker = translateOutputMatrix(kernel);
-    Ker.row_grades = column_grades;
-    return Ker;
-}
 
 std::pair<GradedMatrix, GradedMatrix> groebner_bases(std::vector<std::vector<int>>& matrix, std::vector<std::vector<int>>& row_grades, std::vector<std::vector<int>>& column_grades){
     Matrix M = translateInputMatrix(matrix, column_grades);
