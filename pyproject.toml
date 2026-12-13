@@ -18,8 +18,6 @@ authors = [
     { name = "Oliver Gäfvert" },
     { name = "Katherine Benjamin" },
     { name = "Silviana Amethyst" },
-    { name = "Matías R. Bender" },
-    { name = "Michael Lesnick" },
 ]
 
 dependencies = [
