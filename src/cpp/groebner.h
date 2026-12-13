@@ -20,7 +20,6 @@ std::pair<Matrix, Matrix> computeGroebnerBases_gradeopt_min(std::vector<Signatur
 std::pair<Matrix, Matrix> computeGroebnerBases_gradeopt(std::vector<SignatureColumn>& columns);
 Matrix computekernel_gradeopt(std::vector<SignatureColumn>& columns);
 Matrix ImageGB(std::vector<SignatureColumn>& columns);
-std::pair<Matrix, std::vector<std::pair<grade_t, std::vector<size_t>>>> ImageGB_gradeopt_min_sig_basis(std::vector<SignatureColumn>& columns, MultigradedBasis ker_basis);
 Matrix buchberger(Matrix& columns);
 
 Matrix computeKernel_2p(std::vector<SignatureColumn>& columns);

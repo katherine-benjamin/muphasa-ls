@@ -381,11 +381,3 @@ PointCloud read_point_cloud(std::istream& input_stream, int precision) {
 
 
 
-void apply_diagonal_grade_transform(Matrix& columns) {
-    for (size_t col_index=0; col_index<columns.size(); col_index++) {
-        for (size_t i=0; i<columns[col_index].grade.size()-1; i++) {
-            index_t updated_value = columns[col_index].grade[i] - columns[col_index].grade[columns[col_index].grade.size()-1];
-            columns[col_index].grade[i] = updated_value >= 0 ? updated_value : 0;
-        }
-    }
-}

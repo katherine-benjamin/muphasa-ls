@@ -216,11 +216,8 @@ void reduce_columns_custom_hash(Matrix& columns, std::vector<index_t>& indices, 
 void reduce_columns_par(Matrix& columns, Matrix& additional_columns, std::vector<index_t>& indices, std::vector<SignatureColumn*>& modified_columns);
 
 
-Matrix inverse(Matrix& M);
 
-Matrix mat_v_cut(Matrix& M, index_t index);
 
-Matrix matmul(Matrix& A, Matrix& B);
 
 
 

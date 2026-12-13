@@ -494,6 +494,5 @@ template <typename SignatureColumn, typename Column> void read_input_file(std::i
     }*/
 }
 
-void apply_diagonal_grade_transform(Matrix& columns);
 
 #endif // MPH_RIPS_INCLUDED
